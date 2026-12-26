@@ -15,10 +15,27 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://yourinvitationlink.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "YourInvitationLink — Bespoke Digital Invitations & Event Websites",
   description:
     "Create and host unforgettable digital invitation websites on your own custom link. Designed for weddings, engagements, baby showers, birthdays, and milestone celebrations.",
+  openGraph: {
+    type: "website",
+    siteName: "YourInvitationLink",
+    title: "YourInvitationLink — Bespoke Digital Invitations",
+    description:
+      "Beautiful digital invitation websites for weddings, engagements, baby showers, and milestone celebrations.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "YourInvitationLink — Bespoke Digital Invitations",
+    description:
+      "Beautiful digital invitation websites for weddings, engagements, baby showers, and milestone celebrations.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

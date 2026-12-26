@@ -35,6 +35,8 @@ export interface ClientSiteConfig {
   };
   /** Whether to feature this client on the main landing page */
   featured?: boolean;
+  /** Optional custom Open Graph preview image URL (defaults to auto-generated card) */
+  ogImage?: string;
   /** The React component that renders this client's full sub-hosted website */
   Component: ComponentType;
 }

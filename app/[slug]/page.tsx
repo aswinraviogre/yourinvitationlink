@@ -18,9 +18,34 @@ export async function generateMetadata({
     };
   }
 
+  const shareImage = site.ogImage || `/${site.slug}/opengraph-image`;
+  const shareTitle = `${site.hosts} — ${site.category} Invitation`;
+  const shareDescription = `${site.date} · ${site.location} — ${site.description}`;
+
   return {
     title: site.title,
-    description: site.description,
+    description: shareDescription,
+    openGraph: {
+      type: "website",
+      url: `/${site.slug}`,
+      siteName: `${site.hosts} — ${site.category} Invitation`,
+      title: shareTitle,
+      description: shareDescription,
+      images: [
+        {
+          url: shareImage,
+          width: 1200,
+          height: 630,
+          alt: `${site.hosts} ${site.category} Invitation`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: shareTitle,
+      description: shareDescription,
+      images: [shareImage],
+    },
   };
 }
 

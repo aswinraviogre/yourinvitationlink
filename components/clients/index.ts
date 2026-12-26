@@ -15,13 +15,13 @@ import type { ClientSiteConfig } from "./types";
 export const CLIENT_SITES: ClientSiteConfig[] = [
   {
     slug: "uthpala-rohit",
-    title: "Uthpala & Rohit — Gadepally Family Wedding Invitation",
+    title: "Uthpala & Naga Sai Krishna Rohit — Wedding Invitation",
     hosts: "Uthpala & Rohit",
     category: "Wedding",
     date: "February 12, 2027",
     location: "RSN Convention Hall, Nellore",
     description:
-      "Traditional Telugu & English bilingual wedding invitation with Ganesha opening curtain, nadhaswaram music, countdown, and Pushkara Kalam highlight.",
+      "You are warmly invited to the wedding of Chi. Sow. Uthpala & Chi. Naga Sai Krishna Rohit on Friday, 12th February 2027 at RSN Convention Hall, Nellore.",
     monogram: "U & R",
     featured: true,
     preview: {
