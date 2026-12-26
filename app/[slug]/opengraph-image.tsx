@@ -1,5 +1,8 @@
 import { ImageResponse } from "next/og";
-import { getAllClientSlugs, getClientSite } from "@/components/clients";
+import {
+  getAllClientMetadataSlugs,
+  getClientMetadata,
+} from "@/components/clients/metadata";
 
 export const size = {
   width: 1200,
@@ -9,7 +12,7 @@ export const size = {
 export const contentType = "image/png";
 
 export function generateStaticParams() {
-  return getAllClientSlugs().map((slug) => ({ slug }));
+  return getAllClientMetadataSlugs().map((slug) => ({ slug }));
 }
 
 export default async function OpenGraphImage({
@@ -18,7 +21,7 @@ export default async function OpenGraphImage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const site = getClientSite(slug);
+  const site = getClientMetadata(slug);
 
   const bg = site?.preview.background ?? "#3b0d0e";
   const fg = site?.preview.foreground ?? "#f4e4ae";
