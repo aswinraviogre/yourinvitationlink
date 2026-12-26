@@ -260,7 +260,7 @@ export default function UthpalaRohitWedding() {
     return () => window.clearInterval(id);
   }, []);
 
-  // Scroll reveal observer
+  // Scroll reveal observer — re-run whenever language switches so newly mounted nodes are observed
   useEffect(() => {
     if (!opened || !rootRef.current) return;
     const nodes = rootRef.current.querySelectorAll(".ur-reveal");
@@ -276,11 +276,18 @@ export default function UthpalaRohitWedding() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -4% 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -2% 0px" }
     );
-    nodes.forEach((n) => io.observe(n));
+    nodes.forEach((n) => {
+      const rect = n.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.05) {
+        n.classList.add("ur-in");
+      } else {
+        io.observe(n);
+      }
+    });
     return () => io.disconnect();
-  }, [opened]);
+  }, [opened, lang]);
 
   // Lock scroll while gate, call, or map modal is open
   useEffect(() => {
@@ -510,11 +517,11 @@ export default function UthpalaRohitWedding() {
               </strong>
             </p>
             <p className="ur-small">మా ఏకైక పుత్రిక</p>
-            <div className="ur-names ur-reveal">
+            <div className="ur-names">
               చి|| సౌ|| ఉత్పల, C.A., B.Com., అను వధువునకు
             </div>
             <div className="ur-with">మరియు</div>
-            <div className="ur-names ur-reveal">
+            <div className="ur-names">
               చి|| నాగ సాయి కృష్ణ రోహిత్, M.Tech., Mechanical అను వరునకు
             </div>
             <p className="ur-small">
@@ -522,7 +529,7 @@ export default function UthpalaRohitWedding() {
               <br />
               శ్రీమతి &amp; శ్రీ వఝల చంద్రశేఖర సంతోష్ - లక్ష్మీశాంతి వారి సోదరుడు
               <br />
-              (శ్రీశ్రీ శ్రీ వఝల రామమూర్తి) - శ్రీమతి గాయత్రి గారి కనిష్ట పుత్రుడు
+              (కీ.శే. శ్రీ వఝల రామమూర్తి) - శ్రీమతి గాయత్రి గారి కనిష్ట పుత్రుడు
             </p>
             <p className="ur-p">
               ఈ వివాహము జరిపించుటకు పెద్దలైన సమ్మతానుసారముగా నిశ్చయించినారు.
@@ -541,12 +548,23 @@ export default function UthpalaRohitWedding() {
               We solicit your gracious presence with family and friends on the
               auspicious occasion of marriage of our Only Daughter
             </p>
-            <div className="ur-names ur-reveal">
+            <div className="ur-names">
               Chi. Sow. Uthpala, C.A., B.Com.,
             </div>
             <div className="ur-with">with</div>
-            <div className="ur-names ur-reveal">
-              Chi. Naga Sai Krishna Rohit, M.Tech., Mechanical
+            <div className="ur-names">
+              Chi. Naga Sai Krishna Rohit
+              <span
+                style={{
+                  display: "block",
+                  fontSize: "0.78em",
+                  fontWeight: 600,
+                  marginTop: "2px",
+                  letterSpacing: "0.03em",
+                }}
+              >
+                M.Tech., Mechanical
+              </span>
             </div>
             <p className="ur-small">
               Brother of
