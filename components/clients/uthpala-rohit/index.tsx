@@ -203,6 +203,7 @@ export default function UthpalaRohitWedding() {
   const [gateMounted, setGateMounted] = useState(true);
   const [muted, setMuted] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
+  const [callOpen, setCallOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [countdown, setCountdown] = useState<{
     done: boolean;
@@ -281,13 +282,14 @@ export default function UthpalaRohitWedding() {
     return () => io.disconnect();
   }, [opened]);
 
-  // Lock scroll while gate or map modal is open
+  // Lock scroll while gate, call, or map modal is open
   useEffect(() => {
-    document.body.style.overflow = gateMounted || mapOpen ? "hidden" : "";
+    document.body.style.overflow =
+      gateMounted || mapOpen || callOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [gateMounted, mapOpen]);
+  }, [gateMounted, mapOpen, callOpen]);
 
   function openInvitation() {
     setOpened(true);
@@ -693,6 +695,13 @@ export default function UthpalaRohitWedding() {
 
         {/* Action Buttons */}
         <div className="ur-acts ur-reveal">
+          <button
+            type="button"
+            className="ur-btn"
+            onClick={() => setCallOpen(true)}
+          >
+            📞 {lang === "te" ? "ఫోన్ చేయండి" : "Call us"}
+          </button>
           <button type="button" className="ur-btn" onClick={shareWhatsApp}>
             💬 {lang === "te" ? "వాట్సాప్‌లో షేర్ చేయండి" : "Share on WhatsApp"}
           </button>
@@ -730,6 +739,49 @@ export default function UthpalaRohitWedding() {
           <i className="ur-lamp" />
         </div>
       </main>
+
+      {/* Call Chooser Bottom Sheet */}
+      {callOpen && (
+        <div
+          className="ur-sheet-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setCallOpen(false);
+          }}
+        >
+          <div className="ur-sheet-box">
+            <h3>
+              {lang === "te"
+                ? "ఎవరికి ఫోన్ చేయాలి?"
+                : "Whom would you like to call?"}
+            </h3>
+            <a href="tel:+919701803509" className="ur-sheet-row">
+              <b>
+                {lang === "te"
+                  ? "గాడేపల్లి సుబ్రహ్మణ్యం"
+                  : "Gadepally Subramanyam"}
+              </b>
+              <i>97018 03509</i>
+            </a>
+            <a href="tel:+919966650336" className="ur-sheet-row">
+              <b>
+                {lang === "te"
+                  ? "వఝల చంద్రశేఖర సంతోష్"
+                  : "Vajhala Chandra Sekhara Santosh"}
+              </b>
+              <i>99666 50336</i>
+            </a>
+            <button
+              type="button"
+              className="ur-sheet-cancel"
+              onClick={() => setCallOpen(false)}
+            >
+              {lang === "te" ? "రద్దు" : "Cancel"}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Map Chooser Bottom Sheet */}
       {mapOpen && (
