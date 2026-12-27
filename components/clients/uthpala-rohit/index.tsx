@@ -518,11 +518,51 @@ export default function UthpalaRohitWedding() {
             </p>
             <p className="ur-small">మా ఏకైక పుత్రిక</p>
             <div className="ur-names">
-              చి|| సౌ|| ఉత్పల, C.A., B.Com., అను వధువునకు
+              చి|| సౌ|| ఉత్పల
+              <span
+                style={{
+                  display: "block",
+                  fontSize: "0.78em",
+                  fontWeight: 600,
+                  marginTop: "2px",
+                }}
+              >
+                C.A., B.Com.,
+              </span>
+              <span
+                style={{
+                  display: "block",
+                  fontSize: "0.78em",
+                  fontWeight: 600,
+                  marginTop: "2px",
+                }}
+              >
+                అను వధువునకు
+              </span>
             </div>
             <div className="ur-with">మరియు</div>
             <div className="ur-names">
-              చి|| నాగ సాయి కృష్ణ రోహిత్, M.Tech., Mechanical అను వరునకు
+              చి|| నాగ సాయి కృష్ణ రోహిత్
+              <span
+                style={{
+                  display: "block",
+                  fontSize: "0.78em",
+                  fontWeight: 600,
+                  marginTop: "2px",
+                }}
+              >
+                M.Tech., Mechanical
+              </span>
+              <span
+                style={{
+                  display: "block",
+                  fontSize: "0.78em",
+                  fontWeight: 600,
+                  marginTop: "2px",
+                }}
+              >
+                అను వరునకు
+              </span>
             </div>
             <p className="ur-small">
               హైదరాబాదు వాస్తవ్యులు
