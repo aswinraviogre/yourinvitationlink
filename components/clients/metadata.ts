@@ -37,25 +37,6 @@ export interface ClientMetadata {
  */
 export const CLIENT_METADATA: ClientMetadata[] = [
   {
-    slug: "uthpala-rohit",
-    title: "Uthpala & Naga Sai Krishna Rohit — Wedding Invitation",
-    hosts: "Uthpala & Rohit",
-    category: "Wedding",
-    date: "February 12, 2027",
-    location: "RSN Convention Hall, Nellore",
-    description:
-      "You are warmly invited to the wedding of Chi. Sow. Uthpala & Chi. Naga Sai Krishna Rohit on Friday, 12th February 2027 at RSN Convention Hall, Nellore.",
-    monogram: "U & R",
-    featured: true,
-    preview: {
-      background: "#3b0d0e",
-      foreground: "#f4e4ae",
-      accent: "#d9ac45",
-      border: "rgba(217, 172, 69, 0.45)",
-      label: "Traditional Bilingual",
-    },
-  },
-  {
     slug: "ananya-rahul",
     title: "Ananya & Rahul — Royal Wedding Invitation",
     hosts: "Ananya & Rahul",

@@ -1,7 +1,6 @@
 import AnanyaRahulWedding from "./ananya-rahul";
 import BabyAaravShower from "./baby-aarav";
 import MayaEthanEngagement from "./maya-ethan";
-import UthpalaRohitWedding from "./uthpala-rohit";
 import type { ClientSiteConfig } from "./types";
 
 /**
@@ -13,26 +12,6 @@ import type { ClientSiteConfig } from "./types";
  * 3. It will automatically be live at `/<slug>`!
  */
 export const CLIENT_SITES: ClientSiteConfig[] = [
-  {
-    slug: "uthpala-rohit",
-    title: "Uthpala & Naga Sai Krishna Rohit — Wedding Invitation",
-    hosts: "Uthpala & Rohit",
-    category: "Wedding",
-    date: "February 12, 2027",
-    location: "RSN Convention Hall, Nellore",
-    description:
-      "You are warmly invited to the wedding of Chi. Sow. Uthpala & Chi. Naga Sai Krishna Rohit on Friday, 12th February 2027 at RSN Convention Hall, Nellore.",
-    monogram: "U & R",
-    featured: true,
-    preview: {
-      background: "#3b0d0e",
-      foreground: "#f4e4ae",
-      accent: "#d9ac45",
-      border: "rgba(217, 172, 69, 0.45)",
-      label: "Traditional Bilingual",
-    },
-    Component: UthpalaRohitWedding,
-  },
   {
     slug: "ananya-rahul",
     title: "Ananya & Rahul — Royal Wedding Invitation",
